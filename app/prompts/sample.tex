@@ -1,0 +1,418 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{ahamx-bodhi}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+
+\title{Understanding MCP Server Components}
+\author{Zenteiq AI}
+\institute{Zenteiq AI}
+\date{\today}
+
+\begin{document}
+
+\titleframe{AhamX-Bodhi}{Where I Becomes Infinite}
+
+\titleframe{Understanding MCP Server Components}{Core Building Blocks of an MCP Server}
+
+\begin{frame}{Course Information}
+\begin{center}
+{\color{zenAccent!60!black}\textbf{General}}
+
+\vspace{0.3cm}
+
+{\footnotesize \textbf{Prerequisites:} None}
+
+{\footnotesize \textbf{Next Concepts:} None}
+\end{center}
+\end{frame}
+
+\begin{frame}{Learning Objectives}
+\begin{itemize}
+  \item Understand the high-level purpose of an MCP server.
+  \item Identify and describe the main components of an MCP server.
+  \item Explain how requests flow through these components.
+  \item Distinguish between core, optional, and supporting components.
+  \item Relate components to reliability, security, and scalability concerns.
+  \item Interpret simple diagrams or descriptions of MCP server architecture.
+\end{itemize}
+
+\begin{keypoints}[Session Overview]
+  \begin{itemize}
+    \item Domain: MCP Servers $\triangleright$ Architecture
+    \item Duration: Short Concept Session
+    \item Bloom Level: B2 (Understand)
+    \item Difficulty: L1 (Beginner)
+    \item Proficiency Target: Recognize and explain key components
+  \end{itemize}
+\end{keypoints}
+\end{frame}
+
+\begin{frame}{First Principles: What Is an MCP Server?}
+\begin{alertbox}[Core Idea]
+  \begin{itemize}
+    \item An MCP server is a process that exposes tools, resources, or data
+    to MCP-compatible clients through a well-defined protocol.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Acts as a bridge between a client and some underlying capability
+  such as data, services, or tools.
+  \item Receives structured requests and returns structured responses.
+  \item Enforces rules about what can be done and how it can be done.
+  \item Organizes internal logic into components so that the system is
+  easier to build, test, and maintain.
+  \item Good component design improves reliability, security, and
+  performance.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Big Picture: Why Components Matter}
+\begin{itemize}
+  \item \textbf{Separation of concerns}  
+  Each component focuses on a specific responsibility.
+  \item \textbf{Easier reasoning}  
+  Understanding the server becomes understanding a set of smaller parts.
+  \item \textbf{Replaceability}  
+  Individual components can be improved or swapped without rewriting
+  everything.
+  \item \textbf{Scalability}  
+  Some components can be scaled independently when load increases.
+  \item \textbf{Security and safety}  
+  Sensitive operations can be isolated and guarded by dedicated
+  components.
+  \item \textbf{Debuggability}  
+  Clear boundaries make it easier to locate and fix issues.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{High-Level MCP Server Architecture}
+\begin{summarybox}[Typical Component Groups]
+  \begin{itemize}
+    \item Interface and protocol handling
+    \item Request routing and dispatch
+    \item Business logic and tools
+    \item Data and resource access
+    \item Cross-cutting support (logging, config, security)
+  \end{itemize}
+\end{summarybox}
+
+\begin{itemize}
+  \item The server sits between clients and underlying resources.
+  \item Incoming messages are parsed, validated, and routed.
+  \item Core logic executes operations or tools.
+  \item Results are packaged into protocol-compliant responses.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 1: Transport and Connection Layer}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Manages how the MCP server and client physically exchange
+    messages.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Handles low-level details such as:
+    \begin{itemize}
+      \item Starting and stopping the server process.
+      \item Accepting connections from clients.
+      \item Reading and writing raw data streams.
+    \end{itemize}
+  \item Shields higher layers from transport-specific details.
+  \item May support different transports in different deployments.
+  \item Failure here means the client cannot talk to the server at all.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 2: Protocol and Message Handling}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Understands the MCP protocol and turns raw data into structured
+    messages and back.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Parses incoming bytes into protocol-level messages.
+  \item Validates message structure and required fields.
+  \item Distinguishes between different message types such as:
+    \begin{itemize}
+      \item Requests
+      \item Responses
+      \item Notifications or events
+    \end{itemize}
+  \item Serializes outgoing responses into the correct format.
+  \item Ensures the server remains compliant with the MCP specification.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 3: Request Router and Dispatcher}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Decides which internal handler or tool should process each
+    incoming request.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Examines message type, method name, or tool identifier.
+  \item Maps requests to the correct handler function or module.
+  \item Central place to:
+    \begin{itemize}
+      \item Enforce access rules.
+      \item Apply common checks or preconditions.
+      \item Record metrics about usage.
+    \end{itemize}
+  \item Helps keep business logic separate from protocol details.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 4: Tool and Capability Handlers}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Implement the actual capabilities that the MCP server exposes
+    to clients.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Each tool or capability is usually represented by a handler.
+  \item Handlers receive validated, structured input.
+  \item They perform operations such as:
+    \begin{itemize}
+      \item Querying data sources.
+      \item Transforming or analyzing information.
+      \item Triggering external services.
+    \end{itemize}
+  \item They return results in a form the router and protocol layer can
+  send back.
+  \item Clear handler boundaries make it easier to add new tools.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 5: Data and Resource Access Layer}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Provides controlled access to data stores and external
+    resources used by tools.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Encapsulates how data is stored or retrieved.
+  \item May interact with:
+    \begin{itemize}
+      \item Databases or file systems.
+      \item External APIs or services.
+      \item In-memory caches.
+    \end{itemize}
+  \item Shields tool handlers from low-level data access details.
+  \item Central place to enforce data-related policies and constraints.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 6: Configuration and Environment}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Supplies the server with settings that control behavior across
+    components.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Provides values such as:
+    \begin{itemize}
+      \item Connection and timeout settings.
+      \item Paths, keys, and credentials.
+      \item Feature flags or mode switches.
+    \end{itemize}
+  \item Often loaded at startup from files or environment variables.
+  \item Helps make the same code run in different environments.
+  \item Centralized configuration reduces duplication and mistakes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 7: Logging, Monitoring, and Error Handling}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Observes what the server is doing and how it behaves over
+    time.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item Logs key events such as:
+    \begin{itemize}
+      \item Incoming requests and outgoing responses.
+      \item Errors and exceptions.
+      \item Startup and shutdown events.
+    \end{itemize}
+  \item Provides metrics that help understand performance and usage.
+  \item Central error handling can:
+    \begin{itemize}
+      \item Convert internal failures into clear protocol errors.
+      \item Prevent crashes from propagating.
+    \end{itemize}
+  \item Essential for debugging and operating the server in production.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Component 8: Security and Access Control}
+\begin{alertbox}[Role]
+  \begin{itemize}
+    \item Ensures that only allowed actions are performed and that
+    sensitive data is protected.
+  \end{itemize}
+\end{alertbox}
+
+\begin{itemize}
+  \item May include:
+    \begin{itemize}
+      \item Authentication of clients.
+      \item Authorization checks for tools or resources.
+      \item Input validation and sanitization.
+    \end{itemize}
+  \item Often integrated with the router and data access layer.
+  \item Helps prevent misuse or accidental damage.
+  \item Even in simple deployments, basic safeguards are important.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How Requests Flow Through Components}
+\begin{keypoints}[Typical Request Lifecycle]
+  \begin{itemize}
+    \item Client sends a request over the transport.
+    \item Protocol layer parses and validates the message.
+    \item Router chooses the correct handler.
+    \item Handler uses data access and other helpers.
+    \item Result is returned through protocol and transport.
+  \end{itemize}
+\end{keypoints}
+
+\begin{itemize}
+  \item Each step has a clear owning component.
+  \item Failures can be localized to a specific stage.
+  \item Cross-cutting components such as logging and security observe or
+  influence multiple stages.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Core vs Supporting Components}
+\begin{summarybox}[Core Components]
+  \begin{itemize}
+    \item Transport and connection layer
+    \item Protocol and message handling
+    \item Request router and dispatcher
+    \item Tool and capability handlers
+  \end{itemize}
+\end{summarybox}
+
+\begin{summarybox}[Supporting Components]
+  \begin{itemize}
+    \item Data and resource access layer
+    \item Configuration and environment
+    \item Logging and monitoring
+    \item Security and access control
+  \end{itemize}
+\end{summarybox}
+\end{frame}
+
+\begin{frame}{Worked Example: Minimal MCP Server}
+\begin{successbox}[Example Scenario]
+  \begin{itemize}
+    \item A simple MCP server that exposes a single tool to fetch a
+    greeting message.
+  \end{itemize}
+\end{successbox}
+
+\begin{itemize}
+  \item Transport layer listens for a single client connection.
+  \item Protocol layer understands just enough to parse one request type.
+  \item Router maps the greeting method to one handler.
+  \item Handler returns a static message such as a greeting string.
+  \item Logging records each request and response.
+  \item Configuration might only contain a port number or mode flag.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t, fragile]{Illustrative Pseudocode Structure}
+\begin{lstlisting}[language=Python]
+def main():
+    config = load_config()
+    logger = setup_logger()
+
+    server = TransportServer(config)
+    protocol = ProtocolLayer()
+    router = RequestRouter()
+    tools = register_tools()
+
+    while server.is_running():
+        raw = server.receive()
+        msg = protocol.parse(raw)
+        result = router.dispatch(msg, tools)
+        reply = protocol.format(result)
+        server.send(reply)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Practice: Identify Components}
+\begin{keypoints}[Thought Exercise]
+  \begin{itemize}
+    \item Imagine a server that provides two tools:
+      \begin{itemize}
+        \item One reads data from a file.
+        \item One calls an external web API.
+      \end{itemize}
+  \end{itemize}
+\end{keypoints}
+
+\begin{itemize}
+  \item Which parts belong to:
+    \begin{itemize}
+      \item Tool and capability handlers?
+      \item Data and resource access layer?
+      \item Configuration and environment?
+    \end{itemize}
+  \item How would logging and error handling help when the file is
+  missing or the web API is down?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Summary: Understanding MCP Server Components}
+\begin{summarybox}[Key Takeaways]
+  \begin{itemize}
+    \item MCP servers are organized into clear components with focused
+    roles.
+    \item Core components handle transport, protocol, routing, and tools.
+    \item Supporting components provide data access, configuration,
+    logging, and security.
+    \item A request flows through these components in a predictable
+    sequence.
+    \item Good component design improves clarity, safety, and
+    maintainability.
+  \end{itemize}
+\end{summarybox}
+\end{frame}
+
+\begin{frame}{Prerequisites and Next Concepts}
+\textbf{Prerequisites:}
+\begin{itemize}
+  \item None
+\end{itemize}
+
+\textbf{Next Concepts:}
+\begin{itemize}
+  \item None
+\end{itemize}
+
+\textbf{Learning Path:}  
+This concept stands alone and can be used as a starting point before
+diving into more detailed MCP server implementation topics.
+\end{frame}
+
+\titleframe{Thank You!}{\copyright~2025-2026 Zenteiq Aitech Innovations}
+
+\end{document}

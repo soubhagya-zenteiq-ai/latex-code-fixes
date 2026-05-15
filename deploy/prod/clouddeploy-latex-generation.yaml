@@ -1,0 +1,15 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+  name: latexgeneration-prod-pipeline
+serialPipeline:
+  stages:
+  - targetId: prod-cluster
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: prod-cluster
+description: GKE Production Cluster via Connect Gateway
+anthosCluster:
+  membership: projects/ziq-skolarx-476008/locations/asia-south1/memberships/gke-dev-cluster

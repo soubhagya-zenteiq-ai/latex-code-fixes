@@ -1,0 +1,32 @@
+[project]
+name = "content-latex-generator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "fastapi>=0.128.0",
+    "pymongo>=4.16.0",
+    "uvicorn>=0.40.0",
+    "google-cloud-bigquery>=3.40.0",
+    "python-common-lib",
+    "google-cloud-storage>=3.8.0",
+    "google-cloud-pubsub>=2.27.1",
+    "aiokafka>=0.10.0",
+    "aioboto3>=13.0.0",
+    "openai>=2.15.0",
+    "langgraph>=1.0.6",
+    "langchain>=1.2.6",
+    "ruff>=0.14.13",
+    "mypy>=1.19.1",
+    "pre-commit>=4.5.1",
+    "pylatex>=1.4.2",
+    "pdflatex>=0.1.3",
+    "pytest>=9.0.2",
+]
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.uv.sources]
+python-common-lib = { path = "./python-common-lib" }

@@ -1,0 +1,39 @@
+{
+  "B1": {
+    "name": "Remember",
+    "description": "Recall facts and basic concepts",
+    "verbs": ["define", "list", "recall", "identify"]
+  },
+  "B2": {
+    "name": "Understand",
+    "description": "Explain ideas or concepts",
+    "verbs": ["describe", "explain", "summarize", "interpret"]
+  },
+  "B3": {
+    "name": "Apply",
+    "description": "Use information in new situations",
+    "verbs": ["execute", "implement", "solve", "use"]
+  },
+  "B4": {
+    "name": "Analyze",
+    "description": "Draw connections among ideas",
+    "verbs": ["differentiate", "organize", "compare", "examine"]
+  },
+  "B5": {
+    "name": "Evaluate",
+    "description": "Justify a stand or decision",
+    "verbs": ["judge", "critique", "defend", "appraise"]
+  },
+  "B6": {
+    "name": "Create",
+    "description": "Produce new or original work",
+    "verbs": ["design", "construct", "produce", "invent"]
+  },
+  "mapping_to_levels": {
+    "FN": ["B1", "B2"],
+    "IN": ["B3", "B4"],
+    "AD": ["B5"],
+    "EX": ["B6"],
+    "MS": ["B1", "B2", "B3", "B4", "B5", "B6"]
+  }
+}

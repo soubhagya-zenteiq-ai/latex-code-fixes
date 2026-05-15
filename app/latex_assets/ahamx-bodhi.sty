@@ -1,0 +1,274 @@
+%==============================================
+% AhamX-Bodhi Modern Beamer Template v1.0 (pdfLaTeX)
+% Copyright © 2025-2026 Zenteiq Aitech Innovations Private Limited
+% All Rights Reserved.
+%==============================================
+% PROPRIETARY SOFTWARE - DO NOT REDISTRIBUTE
+% This template is proprietary software owned by Zenteiq Aitech
+% Innovations Private Limited. Unauthorized copying, modification,
+% distribution, or commercial use is strictly prohibited.
+% Licensed for academic and educational use with attribution.
+% See LICENSE file for complete terms and conditions.
+% Contact: licensing@zenteiq.com
+% Website: https://ahamx-bodhi.zenteiq.ai
+%==============================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ahamx-bodhi}[2025/11/09 v1.0 AhamX-Bodhi Beamer Template - pdfLaTeX]
+
+% Font packages for pdfLaTeX
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}  % Latin Modern fonts
+\RequirePackage{helvet}   % Helvetica-like sans serif (similar to Inter)
+\RequirePackage{setspace}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{listings}
+\RequirePackage{hyperref}
+\RequirePackage{cprotect}
+
+\tcbuselibrary{skins,breakable}
+\usetikzlibrary{positioning,calc,shapes,arrows}
+
+% Color definitions
+\definecolor{zenPrimary}{RGB}{44,94,102}
+\definecolor{zenAccent}{RGB}{154,193,198}
+\definecolor{zenLight}{RGB}{249,250,251}
+\definecolor{zenGrey}{RGB}{108,117,125}
+\definecolor{zenWhite}{RGB}{255,255,255}
+\definecolor{zenHighlight}{RGB}{255,193,7}
+\definecolor{zenText}{HTML}{666666}
+
+% Font settings for pdfLaTeX
+\renewcommand{\familydefault}{\sfdefault}  % Use sans serif as default
+\newcommand{\robotofont}{\sffamily}  % Roboto approximated with sans serif
+\setstretch{1.15}
+
+% Beamer font settings
+\setbeamerfont{normal text}{size=\small}
+\setbeamerfont{frametitle}{size=\small,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+
+% Beamer color settings
+\setbeamercolor{normal text}{fg=zenText,bg=zenWhite}
+\setbeamercolor{structure}{fg=zenPrimary}
+\setbeamercolor{alerted text}{fg=zenHighlight}
+
+% Spacing settings
+\setlength{\parskip}{4pt}
+\addtobeamertemplate{frametitle}{}{\vspace{0.2cm}}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Logo insertion command
+\newcommand{\insertzenteiqlogo}{
+\begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,xshift=-0.4cm,yshift=-0.4cm] at (current page.north east) 
+        {\includegraphics[height=0.7cm]{zenteiq-icon.png}};
+    \node[anchor=north east, xshift=-0.35cm, yshift=-1.25cm] at (current page.north east) {%
+      \begin{tikzpicture}
+        \def\logosz{0.45cm} 
+        \draw[white, line width=0.8pt] (0,0) circle (\logosz);
+        \begin{scope}
+          \clip (0,0) circle (\logosz);
+          \node[inner sep=0pt] at (0.46,0.45) 
+             {\includegraphics[width=1.0cm]{sashi2026.jpeg}};
+        \end{scope}
+      \end{tikzpicture}%
+    };
+\end{tikzpicture}
+}
+
+% Footline template
+\setbeamertemplate{footline}{
+\begin{beamercolorbox}[wd=\paperwidth,ht=0.6cm,dp=0.2cm]{footline}
+\vspace{1pt}
+\hspace{0.5cm}{\color{zenGrey}\tiny AhamX-Bodhi | \copyright~2025-2026 Zenteiq Aitech Innovations}
+\hfill{\color{zenGrey}\tiny\insertframenumber/\inserttotalframenumber}\hspace{0.5cm}
+\end{beamercolorbox}
+}
+
+% Title frame command
+\newcommand{\titleframe}[2]{
+\begin{frame}[plain]
+\setbeamertemplate{footline}{}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[zenPrimary](0,0)rectangle(\paperwidth,\paperheight);
+\fill[zenAccent,opacity=0.12](0.7\paperwidth,-1)circle(8cm);
+\fill[zenAccent,opacity=0.04](0.2\paperwidth,0.9\paperheight)circle(7cm);
+\end{tikzpicture}
+\insertzenteiqlogo
+\vspace*{3cm}
+\begin{center}
+{\color{zenPrimary}\fontsize{30}{34}\selectfont #1}\\[0.4cm]
+{\color{zenAccent!90!white}\fontsize{13}{17}\selectfont #2}
+\end{center}
+\end{frame}
+}
+
+% Section frame command
+\newcommand{\sectionframe}[2]{
+\begin{frame}[plain]
+\setbeamertemplate{footline}{}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[left color=zenPrimary,right color=zenAccent](0,0)rectangle(\paperwidth,\paperheight);
+\end{tikzpicture}
+\vspace*{3cm}
+\begin{center}
+{\color{zenWhite}\fontsize{26}{32}\selectfont #1}\\[0.3cm]
+{\color{zenWhite!90}\fontsize{11}{15}\selectfont\itshape #2}
+\end{center}
+\end{frame}
+}
+
+% Highlight frame command
+\newcommand{\highlightframe}[2]{
+\begin{frame}[plain]
+\setbeamertemplate{footline}{}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[zenLight](0,0)rectangle(\paperwidth,\paperheight);
+\fill[zenAccent!8!white](0,0.6\paperheight)rectangle(\paperwidth,0.9\paperheight);
+\end{tikzpicture}
+\vspace*{2.5cm}
+\begin{center}
+{\color{zenPrimary}\fontsize{22}{28}\selectfont #1}\\[0.3cm]
+{\color{zenText}\fontsize{13}{17}\selectfont\itshape #2}
+\end{center}
+\end{frame}
+}
+
+% Frame title template
+\setbeamertemplate{frametitle}{
+\insertzenteiqlogo
+\begin{beamercolorbox}[wd=\paperwidth,ht=0.9cm,dp=0.25cm]{frametitle}
+\vspace{0.1cm}
+\hspace{0.5cm}{\color{zenPrimary}\robotofont\fontsize{13}{15}\selectfont\insertframetitle}
+\end{beamercolorbox}
+\vspace{-0.5cm}
+}
+
+% TColorBox base style
+\tcbset{zenbase/.style={
+enhanced,
+rounded corners,
+boxrule=0.5pt,
+colback=white,
+arc=5pt,
+top=6pt,
+bottom=6pt,
+left=8pt,
+right=8pt,
+fontupper=\fontsize{10}{12}\selectfont,
+breakable
+}}
+
+% Key points box
+\newtcolorbox{keypoints}[1][Key Points]{
+zenbase,
+colback=zenLight!50!white,
+colframe=zenLight!80!black,
+title={#1},
+fonttitle=\fontsize{11}{13}\selectfont,
+coltitle=zenPrimary,
+attach boxed title to top left={yshift=-2mm,xshift=3mm},
+boxed title style={colback=zenLight!50!white,colframe=zenLight!80!black,boxrule=0.5pt,arc=4pt}
+}
+
+% Summary box
+\newtcolorbox{summarybox}[1][Summary]{
+zenbase,
+colback=zenLight!50!white,
+colframe=zenLight!80!black,
+title={#1},
+fonttitle=\fontsize{11}{13}\selectfont,
+coltitle=zenPrimary,
+attach boxed title to top left={yshift=-2mm,xshift=3mm},
+boxed title style={colback=zenPrimary!8!white,colframe=zenLight!80!black,boxrule=0.5pt,arc=4pt}
+}
+
+% Alert box
+\newtcolorbox{alertbox}[1][Important]{
+zenbase,
+colback=zenLight!50!white,
+colframe=zenLight!80!black,
+title={#1},
+fonttitle=\fontsize{11}{13}\selectfont,
+coltitle=zenPrimary,
+attach boxed title to top left={yshift=-2mm,xshift=3mm},
+boxed title style={colback=zenAccent!15!white,colframe=zenLight!80!black,boxrule=0.5pt,arc=4pt}
+}
+
+% Success box
+\newtcolorbox{successbox}[1][Key Takeaway]{
+zenbase,
+colback=zenPrimary!5!white,
+colframe=zenLight!80!black,
+title={#1},
+fonttitle=\fontsize{11}{13}\selectfont,
+coltitle=zenPrimary,
+attach boxed title to top left={yshift=-2mm,xshift=3mm},
+boxed title style={colback=zenPrimary!5!white,colframe=zenLight!80!black,boxrule=0.5pt,arc=4pt}
+}
+
+% Code listing colors
+\definecolor{codebg}{rgb}{0.98,0.98,0.98}
+\definecolor{codekw}{RGB}{25,55,71}
+\definecolor{codecomment}{RGB}{0,120,80}
+\definecolor{codestr}{RGB}{140,0,80}
+
+% Listings style
+\lstdefinestyle{zenstyle}{
+backgroundcolor=\color{codebg},
+basicstyle=\ttfamily\scriptsize,
+commentstyle=\color{codecomment}\itshape,
+keywordstyle=\color{codekw},
+stringstyle=\color{codestr},
+numbers=left,
+numberstyle=\tiny\color{zenGrey!70},
+frame=single,
+rulecolor=\color{zenGrey!20},
+breaklines=true,
+xleftmargin=8pt,
+xrightmargin=8pt,
+aboveskip=6pt,
+belowskip=6pt
+}
+\lstset{style=zenstyle}
+
+% Hyperref settings
+\hypersetup{
+colorlinks=true,
+linkcolor=zenPrimary,
+urlcolor=zenAccent,
+citecolor=zenPrimary
+}
+
+% List settings
+\setlength{\leftmargini}{1.2em}
+\setlength{\leftmarginii}{1em}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+% Itemize/enumerate spacing
+\let\olditemize\itemize
+\renewcommand{\itemize}{
+\olditemize
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+}
+
+\let\oldenumerate\enumerate
+\renewcommand{\enumerate}{
+\oldenumerate
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+}
+
+\endinput

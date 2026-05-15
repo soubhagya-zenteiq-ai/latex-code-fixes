@@ -1,0 +1,39 @@
+{
+  "content_type": {
+    "TH": { "name": "Theory", "description": "Definitions, theorems, proofs" },
+    "EX": { "name": "Examples", "description": "Worked examples, demonstrations" },
+    "PR": { "name": "Projects", "description": "Hands-on projects" },
+    "AS": { "name": "Assessments", "description": "Evaluation materials" },
+    "LB": { "name": "Labs", "description": "Laboratory work" },
+    "CS": { "name": "Case Studies", "description": "Real-world cases" },
+    "TU": { "name": "Tutorials", "description": "Step-by-step guides" },
+    "RF": { "name": "Reference", "description": "Formulas, tables, glossaries" }
+  },
+  "pedagogical_type": {
+    "LC": { "name": "Lecture", "description": "Lecture content" },
+    "VD": { "name": "Video", "description": "Video lessons" },
+    "RD": { "name": "Reading", "description": "Reading materials" },
+    "CD": { "name": "Coding", "description": "Programming exercises" },
+    "QZ": { "name": "Quiz", "description": "Quiz questions" },
+    "HW": { "name": "Homework", "description": "Homework assignments" },
+    "CP": { "name": "Capstone", "description": "Capstone projects" },
+    "DS": { "name": "Discussion", "description": "Discussion topics" }
+  },
+  "application_area": {
+    "AI": { "name": "AI Applications", "description": "AI/ML applications" },
+    "IN": { "name": "Industry", "description": "Industry applications" },
+    "RE": { "name": "Research", "description": "Research topics" },
+    "TO": { "name": "Tools", "description": "Software tools, platforms" },
+    "DV": { "name": "Development", "description": "Software development" },
+    "AN": { "name": "Analytics", "description": "Data analytics" },
+    "VZ": { "name": "Visualization", "description": "Visual representations" }
+  },
+  "special_purpose": {
+    "HI": { "name": "Historical", "description": "Historical context" },
+    "ET": { "name": "Ethics", "description": "Ethical considerations" },
+    "LG": { "name": "Legal", "description": "Legal aspects" },
+    "EC": { "name": "Economics", "description": "Economic implications" },
+    "SO": { "name": "Social", "description": "Social impact" },
+    "EN": { "name": "Environment", "description": "Environmental aspects" }
+  }
+}

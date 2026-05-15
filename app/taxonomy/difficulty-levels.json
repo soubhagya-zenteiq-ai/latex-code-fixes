@@ -1,0 +1,27 @@
+{
+  "L1": {
+    "name": "Beginner",
+    "description": "No prior knowledge required",
+    "level_codes": ["BG", "FN", "HS"]
+  },
+  "L2": {
+    "name": "Elementary",
+    "description": "Basic familiarity expected",
+    "level_codes": ["EL", "FN", "HS"]
+  },
+  "L3": {
+    "name": "Intermediate",
+    "description": "Working knowledge required",
+    "level_codes": ["IM", "IN", "UG"]
+  },
+  "L4": {
+    "name": "Advanced",
+    "description": "Deep understanding needed",
+    "level_codes": ["AV", "AD", "GR"]
+  },
+  "L5": {
+    "name": "Expert",
+    "description": "Research or professional mastery",
+    "level_codes": ["MA", "EX", "RS", "PD", "PR"]
+  }
+}

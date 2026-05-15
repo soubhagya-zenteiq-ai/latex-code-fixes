@@ -1,0 +1,340 @@
+{
+  "majors": {
+    "MA": {
+      "name": "Mathematics",
+      "description": "Pure and applied mathematics",
+      "example_subjects": ["Algebra", "Calculus", "Topology"]
+    },
+    "PH": {
+      "name": "Physics",
+      "description": "Classical and modern physics",
+      "example_subjects": ["Mechanics", "Quantum Physics"]
+    },
+    "CH": {
+      "name": "Chemistry",
+      "description": "Molecular and chemical sciences",
+      "example_subjects": ["Organic", "Inorganic", "Physical"]
+    },
+    "BI": {
+      "name": "Biology",
+      "description": "Life sciences and living systems",
+      "example_subjects": ["Genetics", "Ecology", "Zoology"]
+    },
+    "CS": {
+      "name": "Computer Science",
+      "description": "Computing theory and practice",
+      "example_subjects": ["Algorithms", "Systems", "Theory"]
+    },
+    "ST": {
+      "name": "Statistics",
+      "description": "Statistical theory and methods",
+      "example_subjects": ["Inference", "Modeling", "Design"]
+    },
+    "EN": {
+      "name": "Engineering",
+      "description": "Applied engineering disciplines",
+      "example_subjects": ["Civil", "Mechanical", "Electrical"]
+    },
+    "DS": {
+      "name": "Data Science",
+      "description": "Data analysis and interpretation",
+      "example_subjects": ["Analytics", "Mining", "Visualization"]
+    },
+    "AS": {
+      "name": "Astronomy",
+      "description": "Celestial objects and phenomena",
+      "example_subjects": ["Astrophysics", "Cosmology"]
+    },
+    "GE": {
+      "name": "Geology",
+      "description": "Earth sciences",
+      "example_subjects": ["Petrology", "Mineralogy"]
+    },
+    "EV": {
+      "name": "Environmental Science",
+      "description": "Ecosystem and environment study",
+      "example_subjects": ["Conservation", "Climate"]
+    },
+    "OC": {
+      "name": "Oceanography",
+      "description": "Marine and ocean sciences",
+      "example_subjects": ["Marine Biology", "Ocean Physics"]
+    },
+    "MT": {
+      "name": "Meteorology",
+      "description": "Atmospheric sciences",
+      "example_subjects": ["Weather", "Climate Dynamics"]
+    },
+    "ME": {
+      "name": "Medicine",
+      "description": "Medical sciences and practice",
+      "example_subjects": ["Anatomy", "Pathology", "Surgery"]
+    },
+    "PS": {
+      "name": "Psychology",
+      "description": "Mind and behavior study",
+      "example_subjects": ["Clinical", "Cognitive", "Social"]
+    },
+    "NS": {
+      "name": "Neuroscience",
+      "description": "Brain and nervous system",
+      "example_subjects": ["Neurophysiology", "Cognitive Neuro"]
+    },
+    "PU": {
+      "name": "Public Health",
+      "description": "Population health sciences",
+      "example_subjects": ["Epidemiology", "Health Policy"]
+    },
+    "NU": {
+      "name": "Nursing",
+      "description": "Nursing practice and care",
+      "example_subjects": ["Patient Care", "Clinical Nursing"]
+    },
+    "PT": {
+      "name": "Pharmacy",
+      "description": "Pharmaceutical sciences",
+      "example_subjects": ["Pharmacology", "Drug Development"]
+    },
+    "EC": {
+      "name": "Economics",
+      "description": "Economic theory and systems",
+      "example_subjects": ["Micro", "Macro", "Econometrics"]
+    },
+    "PO": {
+      "name": "Political Science",
+      "description": "Government and politics",
+      "example_subjects": ["IR", "Political Theory", "Policy"]
+    },
+    "SO": {
+      "name": "Sociology",
+      "description": "Society and social behavior",
+      "example_subjects": ["Social Theory", "Demography"]
+    },
+    "AN": {
+      "name": "Anthropology",
+      "description": "Human cultures and evolution",
+      "example_subjects": ["Cultural", "Physical", "Archaeology"]
+    },
+    "GG": {
+      "name": "Geography",
+      "description": "Spatial and regional studies",
+      "example_subjects": ["Physical", "Human Geography"]
+    },
+    "CR": {
+      "name": "Criminology",
+      "description": "Crime and justice systems",
+      "example_subjects": ["Forensics", "Criminal Justice"]
+    },
+    "HI": {
+      "name": "History",
+      "description": "Historical events and analysis",
+      "example_subjects": ["World", "Ancient", "Modern History"]
+    },
+    "PL": {
+      "name": "Philosophy",
+      "description": "Philosophical inquiry",
+      "example_subjects": ["Ethics", "Logic", "Metaphysics"]
+    },
+    "LT": {
+      "name": "Literature",
+      "description": "Literary works and criticism",
+      "example_subjects": ["Poetry", "Fiction", "Literary Theory"]
+    },
+    "AR": {
+      "name": "Arts",
+      "description": "Visual and performing arts",
+      "example_subjects": ["Painting", "Sculpture", "Design"]
+    },
+    "MU": {
+      "name": "Music",
+      "description": "Musical theory and practice",
+      "example_subjects": ["Composition", "Performance"]
+    },
+    "LG": {
+      "name": "Languages",
+      "description": "Language study and linguistics",
+      "example_subjects": ["Syntax", "Phonetics", "Translation"]
+    },
+    "TH": {
+      "name": "Theater",
+      "description": "Dramatic arts",
+      "example_subjects": ["Acting", "Directing", "Stagecraft"]
+    },
+    "BU": {
+      "name": "Business",
+      "description": "General business studies",
+      "example_subjects": ["Strategy", "Operations", "Ethics"]
+    },
+    "FN": {
+      "name": "Finance",
+      "description": "Financial theory and practice",
+      "example_subjects": ["Investments", "Corporate Finance"]
+    },
+    "AC": {
+      "name": "Accounting",
+      "description": "Financial accounting",
+      "example_subjects": ["Auditing", "Tax", "Managerial"]
+    },
+    "MK": {
+      "name": "Marketing",
+      "description": "Marketing and consumer behavior",
+      "example_subjects": ["Digital", "Brand", "Market Research"]
+    },
+    "MG": {
+      "name": "Management",
+      "description": "Organizational management",
+      "example_subjects": ["Leadership", "HR", "Project Mgmt"]
+    },
+    "ET": {
+      "name": "Entrepreneurship",
+      "description": "Business creation and innovation",
+      "example_subjects": ["Startups", "Venture Capital"]
+    },
+    "AI": {
+      "name": "Artificial Intelligence",
+      "description": "AI systems and theory",
+      "example_subjects": ["Learning", "Planning", "Reasoning"]
+    },
+    "ML": {
+      "name": "Machine Learning",
+      "description": "Learning algorithms",
+      "example_subjects": ["Supervised", "Unsupervised", "RL"]
+    },
+    "CY": {
+      "name": "Cybersecurity",
+      "description": "Information security",
+      "example_subjects": ["Cryptography", "Network Security"]
+    },
+    "DA": {
+      "name": "Data Analytics",
+      "description": "Data analysis techniques",
+      "example_subjects": ["Business Analytics", "Predictive"]
+    },
+    "BT": {
+      "name": "Biotechnology",
+      "description": "Biological technology",
+      "example_subjects": ["Genetic Engineering", "Biotech"]
+    },
+    "NT": {
+      "name": "Nanotechnology",
+      "description": "Molecular-scale technology",
+      "example_subjects": ["Nanomaterials", "Nanoelectronics"]
+    },
+    "ED": {
+      "name": "Education",
+      "description": "Teaching and pedagogy",
+      "example_subjects": ["Curriculum", "Assessment", "Theory"]
+    },
+    "LW": {
+      "name": "Law",
+      "description": "Legal systems and practice",
+      "example_subjects": ["Constitutional", "Criminal", "Civil"]
+    },
+    "JR": {
+      "name": "Journalism",
+      "description": "News and media",
+      "example_subjects": ["Reporting", "Media Ethics"]
+    },
+    "CM": {
+      "name": "Communication",
+      "description": "Communication theory",
+      "example_subjects": ["Rhetoric", "Media Studies"]
+    }
+  },
+  "subjects": {
+    "MA": {
+      "AL": { "name": "Algebra", "description": "Symbolic manipulation, equations" },
+      "LA": { "name": "Linear Algebra", "description": "Vector spaces, matrices" },
+      "CA": { "name": "Calculus", "description": "Limits, derivatives, integrals" },
+      "DM": { "name": "Discrete Mathematics", "description": "Combinatorics, graph theory" },
+      "NT": { "name": "Number Theory", "description": "Integer properties" },
+      "GT": { "name": "Graph Theory", "description": "Graph structures and algorithms" },
+      "TO": { "name": "Topology", "description": "Geometric properties" },
+      "GE": { "name": "Geometry", "description": "Shapes and spatial relations" },
+      "PR": { "name": "Probability", "description": "Random phenomena" },
+      "ST": { "name": "Statistics", "description": "Data analysis" },
+      "NA": { "name": "Numerical Analysis", "description": "Computational methods" },
+      "OP": { "name": "Optimization", "description": "Maximization/minimization" },
+      "DE": { "name": "Differential Equations", "description": "ODEs and PDEs" },
+      "RA": { "name": "Real Analysis", "description": "Real number properties" },
+      "CF": { "name": "Complex Analysis", "description": "Complex functions" },
+      "FT": { "name": "Fourier Analysis", "description": "Frequency domain" }
+    },
+    "CS": {
+      "DS": { "name": "Data Structures", "description": "Data organization" },
+      "AL": { "name": "Algorithms", "description": "Problem-solving procedures" },
+      "OS": { "name": "Operating Systems", "description": "OS fundamentals" },
+      "DB": { "name": "Databases", "description": "Data storage and retrieval" },
+      "NW": { "name": "Networks", "description": "Computer networking" },
+      "SE": { "name": "Software Engineering", "description": "Software development" },
+      "PL": { "name": "Programming Languages", "description": "Language theory" },
+      "AI": { "name": "Artificial Intelligence", "description": "Intelligent systems" },
+      "ML": { "name": "Machine Learning", "description": "Learning algorithms" },
+      "CV": { "name": "Computer Vision", "description": "Image understanding" },
+      "NL": { "name": "Natural Language", "description": "Text processing" },
+      "GR": { "name": "Graphics", "description": "Visual computing" },
+      "HI": { "name": "Human-Computer Interaction", "description": "User interface design" },
+      "TH": { "name": "Theory of Computation", "description": "Computational theory" },
+      "CR": { "name": "Cryptography", "description": "Security and encryption" }
+    },
+    "AI": {
+      "ML": { "name": "Machine Learning", "description": "Core ML algorithms" },
+      "DL": { "name": "Deep Learning", "description": "Neural networks" },
+      "RL": { "name": "Reinforcement Learning", "description": "Sequential decision making" },
+      "CV": { "name": "Computer Vision", "description": "Visual perception" },
+      "NL": { "name": "NLP", "description": "Language understanding" },
+      "FM": { "name": "Foundation Models", "description": "Large-scale models" },
+      "AG": { "name": "Agentic AI", "description": "Autonomous agents" },
+      "GN": { "name": "Generative AI", "description": "Content generation" },
+      "RG": { "name": "RAG Systems", "description": "Retrieval-augmented generation" },
+      "KR": { "name": "Knowledge Representation", "description": "Symbolic AI" },
+      "PL": { "name": "Planning", "description": "Automated planning" },
+      "EX": { "name": "Explainable AI", "description": "Interpretability" }
+    },
+    "BI": {
+      "GN": { "name": "Genetics", "description": "Heredity and genes" },
+      "MB": { "name": "Microbiology", "description": "Microorganisms" },
+      "BC": { "name": "Biochemistry", "description": "Chemical processes in life" },
+      "EC": { "name": "Ecology", "description": "Ecosystems" },
+      "EV": { "name": "Evolution", "description": "Evolutionary biology" },
+      "ZO": { "name": "Zoology", "description": "Animal biology" },
+      "BT": { "name": "Botany", "description": "Plant biology" },
+      "CL": { "name": "Cell Biology", "description": "Cellular processes" },
+      "ML": { "name": "Molecular Biology", "description": "Molecular mechanisms" },
+      "IM": { "name": "Immunology", "description": "Immune system" },
+      "NR": { "name": "Neurobiology", "description": "Nervous system biology" }
+    },
+    "PH": {
+      "MC": { "name": "Mechanics", "description": "Motion and forces" },
+      "EM": { "name": "Electromagnetism", "description": "Electric and magnetic fields" },
+      "TH": { "name": "Thermodynamics", "description": "Heat and energy" },
+      "QM": { "name": "Quantum Mechanics", "description": "Quantum theory" },
+      "OP": { "name": "Optics", "description": "Light behavior" },
+      "RP": { "name": "Relativity", "description": "Special and general relativity" },
+      "AP": { "name": "Astrophysics", "description": "Celestial mechanics" },
+      "NP": { "name": "Nuclear Physics", "description": "Atomic nuclei" },
+      "PP": { "name": "Particle Physics", "description": "Subatomic particles" },
+      "CM": { "name": "Condensed Matter", "description": "Solid state physics" }
+    },
+    "BU": {
+      "ST": { "name": "Strategy", "description": "Business strategy" },
+      "OP": { "name": "Operations", "description": "Operations management" },
+      "HR": { "name": "Human Resources", "description": "People management" },
+      "FN": { "name": "Finance", "description": "Corporate finance" },
+      "MK": { "name": "Marketing", "description": "Marketing principles" },
+      "ET": { "name": "Ethics", "description": "Business ethics" },
+      "EN": { "name": "Entrepreneurship", "description": "Starting businesses" },
+      "IA": { "name": "International Business", "description": "Global business" }
+    },
+    "ME": {
+      "AN": { "name": "Anatomy", "description": "Body structure" },
+      "PY": { "name": "Physiology", "description": "Body function" },
+      "PT": { "name": "Pathology", "description": "Disease study" },
+      "PH": { "name": "Pharmacology", "description": "Drug science" },
+      "SU": { "name": "Surgery", "description": "Surgical techniques" },
+      "IM": { "name": "Internal Medicine", "description": "General medicine" },
+      "PD": { "name": "Pediatrics", "description": "Child medicine" },
+      "PS": { "name": "Psychiatry", "description": "Mental health medicine" }
+    }
+  }
+}

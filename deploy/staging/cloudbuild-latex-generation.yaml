@@ -1,0 +1,105 @@
+substitutions:
+  _OPENAI_KEY: "default_val"
+
+steps:
+  # 1. SECRET INJECTION
+  - name: 'ubuntu'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        sed -i "s|OPENAI_KEY_PLACEHOLDER|$_OPENAI_KEY|g" distribution/charts/ziq-chart/values/values-latex-generation-staging-svc.yaml
+
+  # 2. Build Docker Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build', 
+      '-t', 'asia-south2-docker.pkg.dev/ziq-skolarx-476008/ziq-skolarx-476008-staging-repo/skolarx-latex-generation-svc:$SHORT_SHA', 
+      '.'
+    ]
+
+  # 3. Push to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'push', 
+      'asia-south2-docker.pkg.dev/ziq-skolarx-476008/ziq-skolarx-476008-staging-repo/skolarx-latex-generation-svc:$SHORT_SHA'
+    ]
+
+  # 4. Create Cloud Deploy Release (Deployment + Service)
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'deploy'
+      - 'releases'
+      - 'create'
+      - 'r-${SHORT_SHA}'
+      - '--delivery-pipeline=latexgeneration-staging-pipeline'
+      - '--region=asia-south1'
+      - '--source=.' 
+      - '--skaffold-file=deploy/staging/skaffold-latex-generation.yaml'
+      - '--gcs-source-staging-dir=gs://ziq-skolarx-476008-terra-stg-staging/clouddeploy-artifacts'
+      - '--images=latexgeneration_svc=asia-south2-docker.pkg.dev/ziq-skolarx-476008/ziq-skolarx-476008-staging-repo/skolarx-latex-generation-svc:${SHORT_SHA}'
+
+  # 5. Wait for Rollout to Finish
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        echo "Monitoring rollout: r-${SHORT_SHA}-to-staging-cluster-0001"
+        while true; do
+          STATE=$$(gcloud deploy rollouts describe r-${SHORT_SHA}-to-staging-cluster-0001 \
+            --release=r-${SHORT_SHA} \
+            --delivery-pipeline=latexgeneration-staging-pipeline \
+            --region=asia-south1 \
+            --format='value(state)')
+          echo "Current State: $$STATE"
+          if [ "$$STATE" == "SUCCEEDED" ]; then
+            echo "✅ Rollout successful!"
+            break
+          elif [ "$$STATE" == "FAILED" ] || [ "$$STATE" == "CANCELLED" ]; then
+            echo "❌ Rollout $$STATE. Check logs in Google Cloud Console."
+            exit 1
+          fi
+          sleep 10
+        done
+
+  # 6. Create Cloud Deploy Release for KEDA ScaledObject
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'deploy'
+      - 'releases'
+      - 'create'
+      - 'r-${SHORT_SHA}-keda'
+      - '--delivery-pipeline=latexgeneration-keda-staging-pipeline'
+      - '--region=asia-south1'
+      - '--source=.' 
+      - '--skaffold-file=deploy/staging/skaffold-latex-generation-keda.yaml'
+
+  # 7. Wait for KEDA Rollout to Finish
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        echo "Monitoring KEDA rollout: r-${SHORT_SHA}-keda-to-staging-cluster-0001"
+        while true; do
+          STATE=$$(gcloud deploy rollouts describe r-${SHORT_SHA}-keda-to-staging-cluster-0001 \
+            --release=r-${SHORT_SHA}-keda \
+            --delivery-pipeline=latexgeneration-keda-staging-pipeline \
+            --region=asia-south1 \
+            --format='value(state)')
+          echo "Current State: $$STATE"
+          if [ "$$STATE" == "SUCCEEDED" ]; then
+            echo "✅ KEDA Rollout successful!"
+            exit 0
+          elif [ "$$STATE" == "FAILED" ] || [ "$$STATE" == "CANCELLED" ]; then
+            echo "❌ KEDA Rollout $$STATE. Check logs in Google Cloud Console."
+            exit 1
+          fi
+          sleep 10
+        done
+
+images:
+  - 'asia-south2-docker.pkg.dev/ziq-skolarx-476008/ziq-skolarx-476008-staging-repo/skolarx-latex-generation-svc:$SHORT_SHA'

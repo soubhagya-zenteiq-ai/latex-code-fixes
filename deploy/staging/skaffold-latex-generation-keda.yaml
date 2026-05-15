@@ -1,0 +1,9 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: latexgeneration-keda-staging
+manifests:
+  rawYaml:
+    - ../../distribution/keda-latexgeneration-scaledobject.yaml
+deploy:
+  kubectl: {}

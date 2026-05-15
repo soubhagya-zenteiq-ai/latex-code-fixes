@@ -1,0 +1,15 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+  name: latexgeneration-keda-staging-pipeline
+serialPipeline:
+  stages:
+  - targetId: staging-cluster
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: staging-cluster
+description: GKE Staging Cluster via Connect Gateway
+anthosCluster:
+  membership: projects/ziq-skolarx-476008/locations/asia-south1/memberships/gke-staging-cluster

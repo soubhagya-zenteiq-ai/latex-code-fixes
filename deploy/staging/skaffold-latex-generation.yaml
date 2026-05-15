@@ -1,0 +1,16 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: latexgeneration-svc-staging
+manifests:
+  helm:
+    releases:
+    - name: skolarx-latexgeneration-svc
+      chartPath: ../../distribution/charts/ziq-chart/
+      namespace: services
+      valuesFiles:
+      - ../../distribution/charts/ziq-chart/values/values-latex-generation-staging-svc.yaml
+      setValueTemplates:
+        deployment.containers[0].image: "{{.IMAGE_REPO_latexgeneration_svc}}:{{.IMAGE_TAG_latexgeneration_svc}}"
+deploy:
+  kubectl: {}
